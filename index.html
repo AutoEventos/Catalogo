@@ -1,1 +1,1060 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AutoEventos | Alquiler de Autos Exóticos y Especiales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0A0A0C;
+      --bg-card: #141518;
+      --bg-elevated: #1C1D22;
+      --gold: #D4AF37;
+      --gold-light: #E8C75A;
+      --silver: #E5E7EB;
+      --silver-muted: #9CA3AF;
+      --border: rgba(212, 175, 55, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      touch-action: manipulation;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      width: 100%;
+      touch-action: pan-x pan-y;
+    }
+
+    /* HEADER / NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 12, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      width: 100%;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: clamp(32px, 5vw, 44px);
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.05rem, 3.8vw, 1.4rem);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--silver);
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links a {
+      color: var(--silver-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn-gold-sm {
+      background: linear-gradient(135deg, var(--gold), #B69121);
+      color: #0A0A0C !important;
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      font-size: 0.82rem !important;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    /* HERO */
+    .hero {
+      padding: clamp(3rem, 7vw, 5rem) 1.25rem clamp(2.5rem, 6vw, 4rem);
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.12), transparent 60%);
+      border-bottom: 1px solid var(--border-subtle);
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: clamp(0.65rem, 2.2vw, 0.75rem);
+      text-transform: uppercase;
+      letter-spacing: 2.2px;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      max-width: 100%;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 5.5vw, 3.3rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      max-width: 820px;
+      margin: 0 auto 1rem;
+      line-height: 1.2;
+      word-wrap: break-word;
+    }
+
+    .hero p {
+      color: var(--silver-muted);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: clamp(0.92rem, 2.8vw, 1.05rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0A0A0C;
+      text-decoration: none;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--silver);
+      text-decoration: none;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(2.8rem, 6vw, 4.5rem) 1.25rem;
+      width: 100%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 4.5vw, 2rem);
+      color: #FFFFFF;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-header p {
+      color: var(--silver-muted);
+      font-size: 0.92rem;
+    }
+
+    /* FILTERS */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--silver-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.52rem 1.05rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #0A0A0C;
+      border-color: var(--gold);
+    }
+
+    /* GRID & CAR CARDS */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    .car-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .car-card:hover {
+      border-color: var(--border);
+    }
+
+    /* CAROUSEL */
+    .carousel {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0F1013;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(10, 10, 12, 0.75);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s, border-color 0.2s;
+      z-index: 2;
+    }
+
+    .carousel-btn:hover {
+      background: var(--gold);
+      color: #0A0A0C;
+      border-color: var(--gold);
+    }
+
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+
+    .carousel-counter {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(10, 10, 12, 0.78);
+      color: var(--silver);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .carousel-hint {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(10, 10, 12, 0.75);
+      color: var(--gold-light);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      z-index: 2;
+      max-width: 85%;
+      overflow: hidden;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.25);
+    }
+
+    /* CARD BODY */
+    .car-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .car-category {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .car-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.55rem;
+    }
+
+    .car-desc {
+      font-size: 0.86rem;
+      color: var(--silver-muted);
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .car-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+      gap: 0.75rem;
+    }
+
+    .car-price-label {
+      font-size: 0.7rem;
+      color: var(--silver-muted);
+      display: block;
+    }
+
+    .car-price {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .btn-card {
+      background: var(--bg-elevated);
+      color: var(--silver);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-card:hover {
+      background: var(--gold);
+      color: #0A0A0C;
+      border-color: var(--gold);
+    }
+
+    /* CONDITIONS */
+    .conditions-section {
+      background: #0E0F12;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      width: 100%;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1.2rem;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .info-card h3 {
+      color: var(--gold);
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .info-card p {
+      color: var(--silver-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .info-card strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* QUOTE BOX */
+    .quote-box {
+      background: linear-gradient(145deg, #16171C, #101114);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(1.8rem, 5vw, 3rem) 1.25rem;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .quote-box h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+      color: #FFFFFF;
+      margin-bottom: 0.65rem;
+    }
+
+    .quote-box p {
+      color: var(--silver-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    .quote-steps {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .step-pill {
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--silver);
+    }
+
+    .step-pill span {
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 0.35rem;
+    }
+
+    /* LIGHTBOX MODAL (VER FOTO ABIERTA) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 7, 0.96);
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      touch-action: pan-y;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      z-index: 10;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+    }
+
+    .lightbox-title {
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox-counter {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .lightbox-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lightbox-img-wrap {
+      max-width: 95vw;
+      max-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 8px;
+      user-select: none;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(20, 21, 24, 0.85);
+      color: #FFFFFF;
+      border: 1px solid var(--border);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .lightbox-nav.prev { left: 12px; }
+    .lightbox-nav.next { right: 12px; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      color: var(--silver-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border-subtle);
+      width: 100%;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn-gold-sm) {
+        display: none;
+      }
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-actions a {
+        width: 100%;
+        text-align: center;
+      }
+      .step-pill {
+        width: 100%;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-wrapper">
+        <img src="logo.png" alt="AutoEventos Logo" class="brand-logo" data-intento="0" onerror="manejarErrorLogo(this)">
+        <span class="brand">AUTO<span>EVENTOS</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#flota">Flota</a>
+        <a href="#condiciones">Condiciones</a>
+        <a href="#presupuesto">Presupuesto</a>
+        <a href="https://wa.me/5491164016408?text=Hola%20Tango%20Transfer!%20Quiero%20consultar%20por%20el%20alquiler%20de%20un%20auto%20ex%C3%B3tico%20para%20mi%20evento%2Fvideo.%20%C2%BFMe%20pas%C3%A1s%20info%3F" target="_blank" class="btn-gold-sm">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag">Eventos · Videoclips · Producciones</span>
+    <h1>Autos exóticos y especiales para producciones inolvidables</h1>
+    <p>Vos elegís el vehículo ideal para tu evento o filmación y nosotros gestionamos todo el traslado y la coordinación.</p>
+    <div class="hero-actions">
+      <a href="#flota" class="btn-primary">Explorar Vehículos</a>
+      <a href="#condiciones" class="btn-secondary">Cómo funciona</a>
+    </div>
+  </section>
+
+  <section id="flota" class="container">
+    <div class="section-header">
+      <h2>Nuestra Flota</h2>
+      <p>Filtrá por origen, deslizá o tocá cualquier foto para verla completa</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="americanos">Americanos</button>
+      <button class="filter-btn" data-filter="japoneses">Japoneses</button>
+      <button class="filter-btn" data-filter="franceses">Franceses</button>
+      <button class="filter-btn" data-filter="asiaticos">Asiáticos</button>
+    </div>
+
+    <div class="cars-grid" id="carsGrid"></div>
+  </section>
+
+  <section id="condiciones" class="conditions-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Condiciones del Servicio</h2>
+        <p>Todo lo que necesitás saber antes de reservar</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>¿Qué alquilás?</h3>
+          <p>Autos exóticos y especiales para tu evento, video o filmación. Vos elegís el auto de nuestro catálogo o nos decís cuál buscás y nosotros lo conseguimos.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Duración y Tarifas</h3>
+          <p>La hora parte desde <strong>$80.000</strong> para el vehículo más económico, con un mínimo de contratación de <strong>4 horas</strong> (desde <strong>$320.000</strong>) y sin límite máximo. El valor final varía según el auto elegido, más un <strong>viático de traslado</strong> calculado según destino y horario.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Conducción Exclusiva</h3>
+          <p><strong>Solo el dueño maneja el vehículo.</strong> Permanece en el evento durante toda la jornada contratada y es la única persona autorizada a conducirlo.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Requerimientos del Dueño</h3>
+          <p>Se solicita recibir al propietario como un invitado más del evento, brindándole <strong>comida, bebida y un espacio seguro</strong> para estacionar y resguardar el auto.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Responsabilidad y Cuidado</h3>
+          <p>Quien contrata el servicio se hace responsable de <strong>cualquier daño</strong> que pudiera sufrir el vehículo durante el transcurso del evento o filmación.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Modalidad de Pago</h3>
+          <p>Una vez confirmada la reserva, te enviamos la <strong>factura correspondiente</strong> y contás con un plazo de hasta <strong>24 horas</strong> para efectuar el pago.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="presupuesto" class="container">
+    <div class="quote-box">
+      <h2>Pedí tu presupuesto exacto</h2>
+      <p>Escribinos por WhatsApp indicándonos estos tres datos y te cotizamos al instante:</p>
+      <div class="quote-steps">
+        <div class="step-pill"><span>1.</span> ¿Qué fecha es?</div>
+        <div class="step-pill"><span>2.</span> ¿Dónde es el evento?</div>
+        <div class="step-pill"><span>3.</span> ¿Qué auto te gustaría?</div>
+      </div>
+      <a href="https://wa.me/5491164016408?text=Hola%20Tango%20Transfer!%20Quiero%20consultar%20por%20el%20alquiler%20de%20un%20auto%20ex%C3%B3tico%20para%20mi%20evento%2Fvideo.%20%C2%BFMe%20pas%C3%A1s%20info%3F" target="_blank" class="btn-primary">
+        Consultar al 11 6401-6408
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>AutoEventos · Traslado y Coordinación · WhatsApp: <a href="https://wa.me/5491164016408" target="_blank">11 6401-6408</a></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-top">
+      <span class="lightbox-title" id="lbTitle"></span>
+      <span class="lightbox-counter" id="lbCounter"></span>
+      <button class="lightbox-close" id="lbClose" aria-label="Cerrar">×</button>
+    </div>
+    <button class="lightbox-nav prev" id="lbPrev" aria-label="Anterior">❮</button>
+    <div class="lightbox-img-wrap">
+      <img id="lbImg" src="" alt="Vista ampliada">
+    </div>
+    <button class="lightbox-nav next" id="lbNext" aria-label="Siguiente">❯</button>
+  </div>
+
+  <script>
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
+    document.addEventListener('gestureend', function (e) { e.preventDefault(); });
+
+    function manejarErrorLogo(img) {
+      const extensiones = ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp", "LOGO.png", "LOGO.jpg"];
+      const intento = parseInt(img.dataset.intento || "0", 10);
+      if (intento < extensiones.length - 1) {
+        const sig = intento + 1;
+        img.dataset.intento = sig;
+        img.src = extensiones[sig];
+      } else {
+        img.style.display = "none";
+      }
+    }
+
+    function generarFotos(prefijo, cantidad) {
+      const lista = [];
+      for (let i = 1; i <= cantidad; i++) {
+        lista.push(`${prefijo}${i}`);
+      }
+      return lista;
+    }
+
+    const autos = [
+      {
+        nombre: "Ford Escort Kit Rs Cosworth Rally 1997",
+        categoria: "americanos",
+        etiqueta: "Americanos",
+        descripcion: "Ícono homologado de rally con estética WRC, alerón característico y presencia única para videoclips y eventos.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("escort", 13)
+      },
+      {
+        nombre: "Ford Focus Kit Rs Rally 2016",
+        categoria: "americanos",
+        etiqueta: "Americanos",
+        descripcion: "Hatchback deportivo de alto rendimiento con estética Rally RS, ideal para producciones dinámicas y eventos.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("focus", 3)
+      },
+      {
+        nombre: "Mazda RX-7 1981",
+        categoria: "japoneses",
+        etiqueta: "Japoneses",
+        descripcion: "Clásico japonés de motor rotativo con líneas retro inconfundibles para rodajes y sesiones exclusivas.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("rx7", 3)
+      },
+      {
+        nombre: "Mitsubishi Lancer X 2014 Kit Carbon Rally",
+        categoria: "japoneses",
+        etiqueta: "Japoneses",
+        descripcion: "Sedán deportivo con paquete aerodinámico en fibra de carbono y estilo rally agresivo.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("lancer", 4)
+      }
+    ];
+
+    function manejarErrorImagen(img, baseName, index) {
+      const extensiones = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG"];
+      const intentoActual = parseInt(img.dataset.intento || "0", 10);
+      if (intentoActual < extensiones.length - 1) {
+        const siguiente = intentoActual + 1;
+        img.dataset.intento = siguiente;
+        img.src = baseName + extensiones[siguiente];
+      } else {
+        img.onerror = null;
+        img.src = `https://placehold.co/800x500/141518/D4AF37?text=Foto+${index}`;
+      }
+    }
+
+    const grid = document.getElementById("carsGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbCounter = document.getElementById("lbCounter");
+    const lbClose = document.getElementById("lbClose");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+
+    let lbImages = [];
+    let lbIndex = 0;
+
+    function abrirLightbox(titulo, rutasActuales, indiceInicial) {
+      lbTitle.textContent = titulo;
+      lbImages = rutasActuales;
+      lbIndex = indiceInicial;
+      actualizarLightbox();
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function actualizarLightbox() {
+      lbImg.src = lbImages[lbIndex];
+      lbCounter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
+    }
+
+    function cerrarLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    lbClose.addEventListener("click", cerrarLightbox);
+    lbPrev.addEventListener("click", () => {
+      lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
+      actualizarLightbox();
+    });
+    lbNext.addEventListener("click", () => {
+      lbIndex = (lbIndex + 1) % lbImages.length;
+      actualizarLightbox();
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) cerrarLightbox();
+    });
+
+    let lbStartX = 0;
+    lightbox.addEventListener("touchstart", e => {
+      lbStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    lightbox.addEventListener("touchend", e => {
+      const diff = lbStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) {
+          lbIndex = (lbIndex + 1) % lbImages.length;
+        } else {
+          lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
+        }
+        actualizarLightbox();
+      }
+    });
+
+    function renderAutos(filtro = "todos") {
+      grid.innerHTML = "";
+      const filtrados = filtro === "todos"
+        ? autos
+        : autos.filter(a => a.categoria === filtro);
+
+      filtrados.forEach((auto) => {
+        const msg = encodeURIComponent(
+          `Hola Tango Transfer! Quiero consultar por el alquiler del *${auto.nombre}* para mi evento/video. ¿Me pasás disponibilidad y presupuesto?`
+        );
+        const waLink = `https://wa.me/5491164016408?text=${msg}`;
+
+        const slidesHTML = auto.imagenes.map((baseName, idx) => `
+          <div class="carousel-slide" data-idx="${idx}">
+            <img src="${baseName}.jpg" data-intento="0" alt="${auto.nombre} - Foto ${idx + 1}" loading="lazy" onerror="manejarErrorImagen(this, '${baseName}', ${idx + 1})">
+          </div>
+        `).join("");
+
+        const dotsHTML = auto.imagenes.map((_, idx) => `
+          <span class="dot ${idx === 0 ? 'active' : ''}" data-index="${idx}"></span>
+        `).join("");
+
+        const card = document.createElement("article");
+        card.className = "car-card";
+        card.innerHTML = `
+          <div class="carousel" data-current="0" data-total="${auto.imagenes.length}">
+            <span class="carousel-hint">Tocar para ampliar</span>
+            <span class="carousel-counter">1 / ${auto.imagenes.length}</span>
+            <div class="carousel-track">${slidesHTML}</div>
+            ${auto.imagenes.length > 1 ? `
+              <button class="carousel-btn prev" aria-label="Anterior">❮</button>
+              <button class="carousel-btn next" aria-label="Siguiente">❯</button>
+              <div class="carousel-dots">${dotsHTML}</div>
+            ` : ''}
+          </div>
+          <div class="car-body">
+            <span class="car-category">${auto.etiqueta}</span>
+            <h3 class="car-title">${auto.nombre}</h3>
+            <p class="car-desc">${auto.descripcion}</p>
+            <div class="car-footer">
+              <div>
+                <span class="car-price-label">Mínimo 4 hs + viático</span>
+                <span class="car-price">${auto.precio}</span>
+              </div>
+              <a href="${waLink}" target="_blank" class="btn-card">Cotizar auto</a>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+        const carouselEl = card.querySelector(".carousel");
+        initCarousel(carouselEl);
+
+        carouselEl.querySelectorAll(".carousel-slide").forEach(slide => {
+          slide.addEventListener("click", () => {
+            const imgs = Array.from(carouselEl.querySelectorAll("img")).map(i => i.src);
+            const idx = parseInt(slide.dataset.idx, 10);
+            abrirLightbox(auto.nombre, imgs, idx);
+          });
+        });
+      });
+    }
+
+    function initCarousel(carousel) {
+      const total = parseInt(carousel.dataset.total, 10);
+      if (total <= 1) return;
+
+      const track = carousel.querySelector(".carousel-track");
+      const counter = carousel.querySelector(".carousel-counter");
+      const dots = carousel.querySelectorAll(".dot");
+      const prevBtn = carousel.querySelector(".prev");
+      const nextBtn = carousel.querySelector(".next");
+      let current = 0;
+
+      function goTo(index) {
+        current = (index + total) % total;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        counter.textContent = `${current + 1} / ${total}`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === current));
+      }
+
+      prevBtn.addEventListener("click", (e) => { e.stopPropagation(); goTo(current - 1); });
+      nextBtn.addEventListener("click", (e) => { e.stopPropagation(); goTo(current + 1); });
+      dots.forEach(dot => {
+        dot.addEventListener("click", (e) => { e.stopPropagation(); goTo(parseInt(dot.dataset.index, 10)); });
+      });
+
+      let startX = 0;
+      carousel.addEventListener("touchstart", e => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+
+      carousel.addEventListener("touchend", e => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) {
+          diff > 0 ? goTo(current + 1) : goTo(current - 1);
+        }
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAutos(btn.dataset.filter);
+      });
+    });
+
+    renderAutos();
+  </script>
+</body>
+</html>
