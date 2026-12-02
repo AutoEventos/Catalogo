@@ -69,17 +69,17 @@
     .brand-wrapper {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       text-decoration: none;
       min-width: 0;
     }
 
-    .brand-logo {
-      height: clamp(32px, 5vw, 44px);
+    .brand-logo-sm {
+      height: 34px;
       width: auto;
-      max-width: 170px;
+      max-width: 130px;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 5px;
       display: block;
     }
 
@@ -98,7 +98,7 @@
 
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.4rem;
       align-items: center;
       flex-shrink: 0;
     }
@@ -106,7 +106,7 @@
     .nav-links a {
       color: var(--silver-muted);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       transition: color 0.2s;
     }
@@ -126,11 +126,99 @@
       white-space: nowrap;
     }
 
+    /* LOGO COVER / PORTADA */
+    .logo-cover {
+      width: 100%;
+      min-height: 78svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.14), rgba(10, 10, 12, 0.96) 72%);
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .logo-cover-box {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .logo-cover-img {
+      width: 100%;
+      max-width: 860px;
+      max-height: 62svh;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .logo-cover-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 2.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-card);
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .logo-cover-fallback.visible {
+      display: flex;
+    }
+
+    .logo-cover-fallback .cover-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 7vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #FFFFFF;
+    }
+
+    .logo-cover-fallback .cover-title span {
+      color: var(--gold);
+    }
+
+    .logo-cover-fallback .cover-sub {
+      color: var(--silver-muted);
+      font-size: clamp(0.85rem, 2.5vw, 1rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue {
+      margin-top: 0.5rem;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .scroll-cue:hover {
+      background: var(--gold);
+      color: #0A0A0C;
+    }
+
     /* HERO */
     .hero {
-      padding: clamp(3rem, 7vw, 5rem) 1.25rem clamp(2.5rem, 6vw, 4rem);
+      padding: clamp(3rem, 7vw, 4.5rem) 1.25rem clamp(2.5rem, 6vw, 3.5rem);
       text-align: center;
-      background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.12), transparent 60%);
+      background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.1), transparent 60%);
       border-bottom: 1px solid var(--border-subtle);
       width: 100%;
     }
@@ -144,13 +232,13 @@
       border: 1px solid var(--border);
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.2rem;
       max-width: 100%;
     }
 
     .hero h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.65rem, 5.5vw, 3.3rem);
+      font-size: clamp(1.65rem, 5.5vw, 3.2rem);
       font-weight: 700;
       color: #FFFFFF;
       max-width: 820px;
@@ -182,6 +270,7 @@
       font-weight: 700;
       font-size: 0.92rem;
       transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
     }
 
     .btn-primary:hover {
@@ -199,6 +288,7 @@
       font-size: 0.92rem;
       border: 1px solid var(--border-subtle);
       transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
     }
 
     .btn-secondary:hover {
@@ -511,6 +601,104 @@
       font-weight: 600;
     }
 
+    /* RESERVA Y FORMA DE PAGO */
+    .payment-section {
+      width: 100%;
+      background: var(--bg-main);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .payment-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(1.6rem, 4.5vw, 2.5rem);
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .payment-lead {
+      font-size: 1rem;
+      color: #FFFFFF;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .payment-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .payment-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .payment-box h3 {
+      color: var(--gold);
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .payment-box p {
+      color: var(--silver-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .payment-highlight {
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .payment-methods {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--gold);
+      padding: 0.85rem 1.1rem;
+      border-radius: 6px;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.4rem;
+    }
+
+    .payment-why {
+      margin-bottom: 1.5rem;
+    }
+
+    .payment-why h3 {
+      color: #FFFFFF;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .payment-why p {
+      color: var(--silver-muted);
+      font-size: 0.9rem;
+    }
+
+    .payment-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .payment-cta span {
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
     /* QUOTE BOX */
     .quote-box {
       background: linear-gradient(145deg, #16171C, #101114);
@@ -558,7 +746,7 @@
       margin-right: 0.35rem;
     }
 
-    /* LIGHTBOX MODAL (VER FOTO ABIERTA) */
+    /* LIGHTBOX MODAL */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -689,6 +877,12 @@
         width: 100%;
         text-align: left;
       }
+      .logo-cover {
+        min-height: 68svh;
+      }
+      .logo-cover-img {
+        max-height: 52svh;
+      }
     }
   </style>
 </head>
@@ -696,18 +890,30 @@
 
   <header>
     <div class="nav-container">
-      <a href="#" class="brand-wrapper">
-        <img src="logo.png" alt="AutoEventos Logo" class="brand-logo" data-intento="0" onerror="manejarErrorLogo(this)">
+      <a href="#portada-logo" class="brand-wrapper">
+        <img src="logo.png" alt="AutoEventos Logo" class="brand-logo-sm" data-intento="0" onerror="manejarErrorLogoHeader(this)">
         <span class="brand">AUTO<span>EVENTOS</span></span>
       </a>
       <nav class="nav-links">
         <a href="#vehiculos">Vehículos</a>
-        <a href="#condiciones">Condiciones</a>
+        <a href="#reserva-pago">Reserva y Pago</a>
         <a href="#presupuesto">Presupuesto</a>
         <a href="https://wa.me/5491164016408?text=Hola%20Tango%20Transfer!%20Quiero%20consultar%20por%20el%20alquiler%20de%20un%20auto%20ex%C3%B3tico%20para%20mi%20evento%2Fvideo.%20%C2%BFMe%20pas%C3%A1s%20info%3F" target="_blank" class="btn-gold-sm">WhatsApp</a>
       </nav>
     </div>
   </header>
+
+  <!-- PORTADA DEL LOGO A TODA PANTALLA -->
+  <section id="portada-logo" class="logo-cover">
+    <div class="logo-cover-box">
+      <img src="logo.png" alt="AutoEventos" class="logo-cover-img" id="coverLogoImg" data-intento="0" onerror="manejarErrorLogoPortada(this)">
+      <div class="logo-cover-fallback" id="coverLogoFallback">
+        <div class="cover-title">AUTO<span>EVENTOS</span></div>
+        <div class="cover-sub">Alquiler de Autos Exóticos y Especiales</div>
+      </div>
+      <a href="#vehiculos" class="scroll-cue">Ver Vehículos</a>
+    </div>
+  </section>
 
   <section class="hero">
     <span class="hero-tag">Eventos · Videoclips · Producciones</span>
@@ -715,22 +921,24 @@
     <p>Vos elegís el vehículo ideal para tu evento o filmación y nosotros gestionamos todo el traslado y la coordinación.</p>
     <div class="hero-actions">
       <a href="#vehiculos" class="btn-primary">Explorar Vehículos</a>
-      <a href="#condiciones" class="btn-secondary">Cómo funciona</a>
+      <a href="#reserva-pago" class="btn-secondary">Reserva y forma de pago</a>
     </div>
   </section>
 
   <section id="vehiculos" class="container">
     <div class="section-header">
       <h2>Vehículos</h2>
-      <p>Filtrá por origen, deslizá o tocá cualquier foto para verla completa</p>
+      <p>Filtrá por categoría, deslizá o tocá cualquier foto para verla completa</p>
     </div>
 
     <div class="filters">
       <button class="filter-btn active" data-filter="todos">Todos</button>
-      <button class="filter-btn" data-filter="americanos">Americanos</button>
       <button class="filter-btn" data-filter="japoneses">Japoneses</button>
+      <button class="filter-btn" data-filter="americanos">Americanos</button>
       <button class="filter-btn" data-filter="franceses">Franceses</button>
       <button class="filter-btn" data-filter="asiaticos">Asiáticos</button>
+      <button class="filter-btn" data-filter="alemanes">Alemanes</button>
+      <button class="filter-btn" data-filter="italia">Italia</button>
     </div>
 
     <div class="cars-grid" id="carsGrid"></div>
@@ -746,32 +954,68 @@
       <div class="info-grid">
         <div class="info-card">
           <h3>¿Qué alquilás?</h3>
-          <p>Autos exóticos y especiales para tu evento, video o filmación. Vos elegís el auto de nuestro catálogo o nos decís cuál buscás y nosotros lo conseguimos.</p>
+          <p>Autos exóticos y especiales para tu evento, video o filmación. Vos elegís el auto y nosotros lo conseguimos.</p>
         </div>
 
         <div class="info-card">
           <h3>Duración y Tarifas</h3>
-          <p>La hora parte desde <strong>$80.000</strong> para el vehículo más económico, con un mínimo de contratación de <strong>4 horas</strong> (desde <strong>$320.000</strong>) y sin límite máximo. El valor final varía según el auto elegido, más un <strong>viático de traslado</strong> calculado según destino y horario.</p>
+          <p>La hora sale <strong>$80.000</strong> para el auto más económico. El mínimo son <strong>4 horas</strong>, no hay máximo. O sea, el mínimo para contratar es <strong>$320.000</strong> por las 4 horas. El precio final depende del auto que elijas, más un <strong>viático</strong> según el destino del evento y la hora, que corresponde al traslado del vehículo.</p>
         </div>
 
         <div class="info-card">
-          <h3>Conducción Exclusiva</h3>
-          <p><strong>Solo el dueño maneja el vehículo.</strong> Permanece en el evento durante toda la jornada contratada y es la única persona autorizada a conducirlo.</p>
+          <h3>¿Quién maneja el auto?</h3>
+          <p><strong>Solo el dueño.</strong> Él está en el evento todo el tiempo y lo maneja él. Nadie más puede manejarlo.</p>
         </div>
 
         <div class="info-card">
-          <h3>Requerimientos del Dueño</h3>
-          <p>Se solicita recibir al propietario como un invitado más del evento, brindándole <strong>comida, bebida y un espacio seguro</strong> para estacionar y resguardar el auto.</p>
+          <h3>¿Qué necesita el dueño?</h3>
+          <p>Que lo traten como un invitado más del evento, con <strong>comida, bebida y un lugar seguro</strong> para dejar el auto.</p>
         </div>
 
         <div class="info-card">
-          <h3>Responsabilidad y Cuidado</h3>
-          <p>Quien contrata el servicio se hace responsable de <strong>cualquier daño</strong> que pudiera sufrir el vehículo durante el transcurso del evento o filmación.</p>
+          <h3>¿Y si pasa algo?</h3>
+          <p>El que alquila se hace cargo de <strong>cualquier daño</strong> que le pase al auto durante el evento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVA Y FORMA DE PAGO -->
+  <section id="reserva-pago" class="payment-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Reserva y forma de pago</h2>
+      </div>
+
+      <div class="payment-card">
+        <p class="payment-lead">- reservar tu auto exótico para tu evento es simple y seguro.</p>
+
+        <div class="payment-steps">
+          <div class="payment-box">
+            <h3>1. Seña del 50%</h3>
+            <p>Para confirmar tu fecha, se abona una seña del 50% del importe total. Con esa seña tu vehículo queda bloqueado exclusivamente para vos, no se ofrece a otro cliente.</p>
+          </div>
+
+          <div class="payment-box">
+            <h3>2. Saldo al llegar al evento</h3>
+            <p>El 50% restante se completa una vez que el vehículo ya está en el lugar del evento, antes de iniciar el servicio.</p>
+          </div>
         </div>
 
-        <div class="info-card">
-          <h3>Modalidad de Pago</h3>
-          <p>Una vez confirmada la reserva, te enviamos la <strong>factura correspondiente</strong> y contás con un plazo de hasta <strong>24 horas</strong> para efectuar el pago.</p>
+        <p class="payment-highlight">Sin vueltas, sin sorpresas.</p>
+
+        <div class="payment-methods">
+          Medios de pago: Transferencia / Efectivo / Mercado Pago
+        </div>
+
+        <div class="payment-why">
+          <h3>¿Por qué pedimos seña?</h3>
+          <p>Porque tu fecha, tu auto y tu chofer quedan reservados solo para vos. Así garantizamos disponibilidad y puntualidad.</p>
+        </div>
+
+        <div class="payment-cta">
+          <span>¿Listo para vivir la experiencia? Reservá tu fecha ahora.</span>
+          <a href="https://wa.me/5491164016408?text=Hola%20Tango%20Transfer!%20Quiero%20reservar%20mi%20fecha%20para%20el%20alquiler%20de%20un%20auto%20ex%C3%B3tico.%20%C2%BFMe%20pas%C3%A1s%20info%3F" target="_blank" class="btn-primary">Reservar ahora</a>
         </div>
       </div>
     </div>
@@ -814,15 +1058,28 @@
     document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
     document.addEventListener('gestureend', function (e) { e.preventDefault(); });
 
-    function manejarErrorLogo(img) {
-      const extensiones = ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp", "LOGO.png", "LOGO.jpg"];
+    const extensionesLogo = ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp", "LOGO.png", "LOGO.jpg"];
+
+    function manejarErrorLogoHeader(img) {
       const intento = parseInt(img.dataset.intento || "0", 10);
-      if (intento < extensiones.length - 1) {
+      if (intento < extensionesLogo.length - 1) {
         const sig = intento + 1;
         img.dataset.intento = sig;
-        img.src = extensiones[sig];
+        img.src = extensionesLogo[sig];
       } else {
         img.style.display = "none";
+      }
+    }
+
+    function manejarErrorLogoPortada(img) {
+      const intento = parseInt(img.dataset.intento || "0", 10);
+      if (intento < extensionesLogo.length - 1) {
+        const sig = intento + 1;
+        img.dataset.intento = sig;
+        img.src = extensionesLogo[sig];
+      } else {
+        img.style.display = "none";
+        document.getElementById("coverLogoFallback").classList.add("visible");
       }
     }
 
@@ -857,7 +1114,7 @@
         etiqueta: "Japoneses",
         descripcion: "Clásico japonés de motor rotativo con líneas retro inconfundibles para rodajes y sesiones exclusivas.",
         precio: "Consultar tarifa",
-        imagenes: generarFotos("rx7", 3)
+        imagenes: generarFotos("rx7", 4)
       },
       {
         nombre: "Mitsubishi Lancer X 2014 Kit Carbon Rally",
@@ -866,6 +1123,78 @@
         descripcion: "Sedán deportivo con paquete aerodinámico en fibra de carbono y estilo rally agresivo.",
         precio: "Consultar tarifa",
         imagenes: generarFotos("lancer", 4)
+      },
+      {
+        nombre: "Datsun 280z 1973",
+        categoria: "japoneses",
+        etiqueta: "Japoneses",
+        descripcion: "Coupé clásico japonés de los años 70 con líneas largas y elegancia atemporal para eventos y filmaciones.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("datsun", 3)
+      },
+      {
+        nombre: "Peugeot 206 Kit Maxi Rally 2008",
+        categoria: "franceses",
+        etiqueta: "Franceses",
+        descripcion: "Compacto de competición con ensanches Maxi Rally y estética de tramo ideal para producciones con carácter.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("peugeot", 3)
+      },
+      {
+        nombre: "Tuscani Tiburon Kit Martini Race 2007",
+        categoria: "asiaticos",
+        etiqueta: "Asiáticos",
+        descripcion: "Coupé deportivo con decoración inspirada en Martini Racing y presencia llamativa para videos y eventos.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("tuscani", 6)
+      },
+      {
+        nombre: "BMW 330i 2018",
+        categoria: "alemanes",
+        etiqueta: "Alemanes",
+        descripcion: "Sedán ejecutivo alemán con porte sobrio, moderno y elegante para galas, bodas y rodajes.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("bmw", 6)
+      },
+      {
+        nombre: "Lancia Beta 1984 Martini Rally",
+        categoria: "italia",
+        etiqueta: "Italia",
+        descripcion: "Clásico italiano con estética histórica de rally y emblema Martini, ideal para producciones temáticas.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("lancia", 4)
+      },
+      {
+        nombre: "Nissan 300 ZX 1996",
+        categoria: "japoneses",
+        etiqueta: "Japoneses",
+        descripcion: "Deportivo japonés noventero con diseño icónico y gran presencia visual en cámara y en vivo.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("nissan", 7)
+      },
+      {
+        nombre: "Mitsubishi Lancer Kit Evo 4/5 1996 Rally",
+        categoria: "japoneses",
+        etiqueta: "Japoneses",
+        descripcion: "Configuración inspirada en los Evolution de los 90 con estética rally indiscutible.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("lancerevo45_", 3)
+      },
+      {
+        nombre: "Toyota Corolla trd 1994",
+        categoria: "japoneses",
+        etiqueta: "Japoneses",
+        descripcion: "Clásico japonés de los 90 con estilo TRD, limpio y distintivo para proyectos audiovisuales y encuentros.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("corolla", 3)
+      },
+      {
+        nombre: "Mitsubishi Lancer Evo 4 Rally 1996",
+        categoria: "japoneses",
+        etiqueta: "Japoneses",
+        descripcion: "Referente histórico del rally mundial con estética agresiva y detalles deportivos.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("evo4_", 6)
       }
     ];
 
