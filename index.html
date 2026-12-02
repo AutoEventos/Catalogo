@@ -63,29 +63,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
+      gap: 1rem;
     }
 
     .brand-wrapper {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
       text-decoration: none;
       min-width: 0;
     }
 
-    .brand-logo-sm {
-      height: 34px;
-      width: auto;
-      max-width: 130px;
-      object-fit: contain;
-      border-radius: 5px;
-      display: block;
-    }
-
     .brand {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.05rem, 3.8vw, 1.4rem);
+      font-size: clamp(1rem, 3.6vw, 1.38rem);
       font-weight: 700;
       letter-spacing: 1.5px;
       color: var(--silver);
@@ -118,11 +108,11 @@
     .btn-gold-sm {
       background: linear-gradient(135deg, var(--gold), #B69121);
       color: #0A0A0C !important;
-      padding: 0.5rem 0.95rem;
-      border-radius: 6px;
+      padding: 0.36rem 0.72rem;
+      border-radius: 5px;
       font-weight: 700 !important;
-      font-size: 0.82rem !important;
-      letter-spacing: 0.3px;
+      font-size: 0.74rem !important;
+      letter-spacing: 0.2px;
       white-space: nowrap;
     }
 
@@ -882,8 +872,15 @@
     }
 
     @media (max-width: 640px) {
+      .nav-links {
+        gap: 0.6rem;
+      }
       .nav-links a:not(.btn-gold-sm) {
         display: none;
+      }
+      .btn-gold-sm {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.7rem !important;
       }
       .hero-actions {
         flex-direction: column;
@@ -911,7 +908,6 @@
   <header>
     <div class="nav-container">
       <a href="#portada-logo" class="brand-wrapper">
-        <img src="logo.png" alt="AutoEventos Logo" class="brand-logo-sm" data-intento="0" onerror="manejarErrorLogoHeader(this)">
         <span class="brand">AUTO<span>EVENTOS</span></span>
       </a>
       <nav class="nav-links">
@@ -1083,17 +1079,6 @@
 
     const extensionesLogo = ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp", "LOGO.png", "LOGO.jpg"];
 
-    function manejarErrorLogoHeader(img) {
-      const intento = parseInt(img.dataset.intento || "0", 10);
-      if (intento < extensionesLogo.length - 1) {
-        const sig = intento + 1;
-        img.dataset.intento = sig;
-        img.src = extensionesLogo[sig];
-      } else {
-        img.style.display = "none";
-      }
-    }
-
     function manejarErrorLogoPortada(img) {
       const intento = parseInt(img.dataset.intento || "0", 10);
       if (intento < extensionesLogo.length - 1) {
@@ -1178,6 +1163,14 @@
         descripcion: "Sedán ejecutivo alemán con porte sobrio, moderno y elegante para galas, bodas y rodajes.",
         precio: "Consultar tarifa",
         imagenes: generarFotos("bmw", 6)
+      },
+      {
+        nombre: "BMW 328is e38 1996",
+        categoria: "alemanes",
+        etiqueta: "Alemanes",
+        descripcion: "Clásico alemán de los 90 con presencia imponente y elegancia atemporal para eventos y producciones.",
+        precio: "Consultar tarifa",
+        imagenes: generarFotos("bmw328is", 5)
       },
       {
         nombre: "Lancia Beta 1984 Martini Rally",
@@ -1283,7 +1276,6 @@
       }
     }
 
-    // Si el usuario aprieta el botón "Atrás" del celular mientras mira fotos, cierra solo el visor y no la página
     window.addEventListener("popstate", () => {
       if (lightboxAbierto) {
         cerrarVisorVisualmente();
