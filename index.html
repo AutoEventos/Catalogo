@@ -775,7 +775,7 @@
       align-items: center;
       gap: 1rem;
       z-index: 10;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
     }
 
     .lightbox-title {
@@ -795,13 +795,13 @@
     }
 
     .lightbox-close {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #FFFFFF;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -811,7 +811,7 @@
 
     .lightbox-img-wrap {
       max-width: 95vw;
-      max-height: 80vh;
+      max-height: 76vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -819,7 +819,7 @@
 
     .lightbox-img-wrap img {
       max-width: 100%;
-      max-height: 80vh;
+      max-height: 76vh;
       object-fit: contain;
       border-radius: 8px;
       user-select: none;
@@ -845,6 +845,26 @@
 
     .lightbox-nav.prev { left: 12px; }
     .lightbox-nav.next { right: 12px; }
+
+    .lightbox-bottom-bar {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+    .lightbox-back-btn {
+      background: rgba(20, 21, 24, 0.9);
+      color: var(--silver);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.3rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
     /* FOOTER */
     footer {
@@ -938,7 +958,7 @@
       <button class="filter-btn" data-filter="franceses">Franceses</button>
       <button class="filter-btn" data-filter="asiaticos">Asiáticos</button>
       <button class="filter-btn" data-filter="alemanes">Alemanes</button>
-      <button class="filter-btn" data-filter="italia">Italia</button>
+      <button class="filter-btn" data-filter="italianos">Italianos</button>
     </div>
 
     <div class="cars-grid" id="carsGrid"></div>
@@ -963,18 +983,18 @@
         </div>
 
         <div class="info-card">
-          <h3>¿Quién maneja el auto?</h3>
-          <p><strong>Solo el dueño.</strong> Él está en el evento todo el tiempo y lo maneja él. Nadie más puede manejarlo.</p>
+          <h3>¿Quién conduce el vehículo?</h3>
+          <p>El vehículo es conducido <strong>exclusivamente por su propietario</strong>, quien permanece en el evento durante toda la jornada. Ninguna otra persona está autorizada a conducirlo.</p>
         </div>
 
         <div class="info-card">
-          <h3>¿Qué necesita el dueño?</h3>
-          <p>Que lo traten como un invitado más del evento, con <strong>comida, bebida y un lugar seguro</strong> para dejar el auto.</p>
+          <h3>¿Qué requiere el propietario?</h3>
+          <p>El propietario deberá ser considerado un invitado más del evento, por lo que se le deberá proporcionar <strong>alimentación, bebidas y un espacio seguro y reservado</strong> para el estacionamiento del vehículo.</p>
         </div>
 
         <div class="info-card">
-          <h3>¿Y si pasa algo?</h3>
-          <p>El que alquila se hace cargo de <strong>cualquier daño</strong> que le pase al auto durante el evento.</p>
+          <h3>¿Qué ocurre en caso de un incidente?</h3>
+          <p>En caso de que el vehículo sufra algún daño durante el evento, <strong>el contratante será responsable</strong> de cubrir los costos correspondientes a su reparación.</p>
         </div>
       </div>
     </div>
@@ -1051,6 +1071,9 @@
       <img id="lbImg" src="" alt="Vista ampliada">
     </div>
     <button class="lightbox-nav next" id="lbNext" aria-label="Siguiente">❯</button>
+    <div class="lightbox-bottom-bar">
+      <button class="lightbox-back-btn" id="lbBackBtn">Volver al catálogo</button>
+    </div>
   </div>
 
   <script>
@@ -1158,8 +1181,8 @@
       },
       {
         nombre: "Lancia Beta 1984 Martini Rally",
-        categoria: "italia",
-        etiqueta: "Italia",
+        categoria: "italianos",
+        etiqueta: "Italianos",
         descripcion: "Clásico italiano con estética histórica de rally y emblema Martini, ideal para producciones temáticas.",
         precio: "Consultar tarifa",
         imagenes: generarFotos("lancia", 4)
@@ -1219,11 +1242,13 @@
     const lbTitle = document.getElementById("lbTitle");
     const lbCounter = document.getElementById("lbCounter");
     const lbClose = document.getElementById("lbClose");
+    const lbBackBtn = document.getElementById("lbBackBtn");
     const lbPrev = document.getElementById("lbPrev");
     const lbNext = document.getElementById("lbNext");
 
     let lbImages = [];
     let lbIndex = 0;
+    let lightboxAbierto = false;
 
     function abrirLightbox(titulo, rutasActuales, indiceInicial) {
       lbTitle.textContent = titulo;
@@ -1232,6 +1257,11 @@
       actualizarLightbox();
       lightbox.classList.add("open");
       document.body.style.overflow = "hidden";
+
+      if (!lightboxAbierto) {
+        lightboxAbierto = true;
+        history.pushState({ visorFoto: true }, "");
+      }
     }
 
     function actualizarLightbox() {
@@ -1239,17 +1269,38 @@
       lbCounter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
     }
 
-    function cerrarLightbox() {
+    function cerrarVisorVisualmente() {
       lightbox.classList.remove("open");
       document.body.style.overflow = "";
+      lightboxAbierto = false;
     }
 
+    function cerrarLightbox() {
+      if (!lightboxAbierto) return;
+      cerrarVisorVisualmente();
+      if (history.state && history.state.visorFoto) {
+        history.back();
+      }
+    }
+
+    // Si el usuario aprieta el botón "Atrás" del celular mientras mira fotos, cierra solo el visor y no la página
+    window.addEventListener("popstate", () => {
+      if (lightboxAbierto) {
+        cerrarVisorVisualmente();
+      }
+    });
+
     lbClose.addEventListener("click", cerrarLightbox);
-    lbPrev.addEventListener("click", () => {
+    lbBackBtn.addEventListener("click", cerrarLightbox);
+
+    lbPrev.addEventListener("click", (e) => {
+      e.stopPropagation();
       lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
       actualizarLightbox();
     });
-    lbNext.addEventListener("click", () => {
+
+    lbNext.addEventListener("click", (e) => {
+      e.stopPropagation();
       lbIndex = (lbIndex + 1) % lbImages.length;
       actualizarLightbox();
     });
